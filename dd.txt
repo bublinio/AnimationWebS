@@ -1,0 +1,131 @@
+{/* Секция 3 - Плавное появление/исчезновение с useScroll */}
+      <SmoothScrollSection className="bg-gradient-to-br from-purple-500 to-pink-600 text-white">
+        <div className="max-w-4xl w-full text-center">
+          <h2 className="text-4xl font-bold mb-6">
+            Плавное появление и исчезновение
+          </h2>
+          <p className="text-xl opacity-90 mb-8">
+            Эта секция использует useScroll для максимально плавных переходов
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+            {[1, 2, 3, 4].map((item) => (
+              <div
+                key={item}
+                className="bg-white bg-opacity-20 p-4 rounded-lg backdrop-blur-sm"
+              >
+                <div className="text-2xl font-bold mb-2">{item}</div>
+                <div className="text-sm opacity-80">Элемент {item}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SmoothScrollSection>
+
+      <AnimatedSection className="bg-gray-100">
+        <div className="max-w-4xl w-full">
+          <ScrollElement direction="down">
+            <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">
+              Каскадные анимации
+            </h2>
+          </ScrollElement>
+
+          <StaggeredContainer
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            staggerDelay={0.15}
+          >
+            <StaggerItem direction="left">
+              <div className="bg-white p-6 rounded-xl shadow-lg text-center">
+                <div className="text-2xl mb-3">🎯</div>
+                <h3 className="font-semibold text-gray-800 mb-2">Точность</h3>
+                <p className="text-gray-600 text-sm">
+                  Плавное появление и исчезновение
+                </p>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem direction="up">
+              <div className="bg-white p-6 rounded-xl shadow-lg text-center">
+                <div className="text-2xl mb-3">⚡</div>
+                <h3 className="font-semibold text-gray-800 mb-2">Скорость</h3>
+                <p className="text-gray-600 text-sm">
+                  Оптимизированные анимации
+                </p>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem direction="right">
+              <div className="bg-white p-6 rounded-xl shadow-lg text-center">
+                <div className="text-2xl mb-3">🔄</div>
+                <h3 className="font-semibold text-gray-800 mb-2">Обратно</h3>
+                <p className="text-gray-600 text-sm">Работает в обе стороны</p>
+              </div>
+            </StaggerItem>
+          </StaggeredContainer>
+        </div>
+      </AnimatedSection>
+      {/* Секция 4 - Демонстрация разных направлений */}
+      <AnimatedSection className="bg-white">
+        <div className="max-w-6xl w-full">
+          <ScrollElement direction="up">
+            <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">
+              Все направления анимаций
+            </h2>
+          </ScrollElement>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <ScrollElement direction="up">
+              <div className="bg-red-50 p-6 rounded-xl text-center border border-red-200">
+                <div className="text-2xl text-red-600 mb-2">↑</div>
+                <div className="text-red-700 font-medium">Снизу вверх</div>
+              </div>
+            </ScrollElement>
+
+            <ScrollElement direction="down">
+              <div className="bg-blue-50 p-6 rounded-xl text-center border border-blue-200">
+                <div className="text-2xl text-blue-600 mb-2">↓</div>
+                <div className="text-blue-700 font-medium">Сверху вниз</div>
+              </div>
+            </ScrollElement>
+
+            <ScrollElement direction="left">
+              <div className="bg-green-50 p-6 rounded-xl text-center border border-green-200">
+                <div className="text-2xl text-green-600 mb-2">←</div>
+                <div className="text-green-700 font-medium">Слева направо</div>
+              </div>
+            </ScrollElement>
+
+            <ScrollElement direction="right">
+              <div className="bg-purple-50 p-6 rounded-xl text-center border border-purple-200">
+                <div className="text-2xl text-purple-600 mb-2">→</div>
+                <div className="text-purple-700 font-medium">Справа налево</div>
+              </div>
+            </ScrollElement>
+          </div>
+        </div>
+      </AnimatedSection>
+      {/* Секция 5 - Еще одна секция для тестирования */}
+      <AnimatedSection className="bg-gray-100">
+        <div className="max-w-2xl w-full text-center">
+          <ScrollElement direction="up" delay={0.3}>
+            <h2 className="text-3xl font-bold text-gray-800 mb-6">
+              Протестируйте обратный скролл
+            </h2>
+          </ScrollElement>
+
+          <ScrollElement direction="up" delay={0.5}>
+            <p className="text-lg text-gray-600 mb-8">
+              Прокрутите обратно вверх чтобы увидеть как элементы плавно
+              исчезают
+            </p>
+          </ScrollElement>
+
+          <ScrollElement direction="up" delay={0.7}>
+            <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-200">
+              <p className="text-yellow-700">
+                Этот элемент также будет плавно появляться и исчезать
+              </p>
+            </div>
+          </ScrollElement>
+        </div>
+      </AnimatedSection>
